@@ -1,0 +1,297 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hello",
+        "hi",
+        "hey",
+        "hi there",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "hey there",
+        "howdy",
+        "yo",
+        "hiya",
+        "greetings",
+        "is anyone there",
+        "hello bot",
+        "hi chatbot",
+        "can you hear me",
+        "are you there",
+        "hello, how are you",
+        "hey, what's up",
+        "good day"
+      ],
+      "responses": [
+        "Hello! I'm a rule-based NLP chatbot (no LLM involved) for the Hard-Drive Failure Early-Warning System. Ask me about failure counts, at-risk drives, a specific drive, model performance, or drift status.",
+        "Hi there! Ask me things like 'how many drives are going to fail' or 'show me the top 10 at-risk drives'."
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "see ya",
+        "talk to you later",
+        "i am leaving",
+        "i have to go",
+        "that's all for now",
+        "exit",
+        "quit",
+        "stop",
+        "end chat",
+        "close",
+        "bye bye",
+        "catch you later"
+      ],
+      "responses": [
+        "Goodbye! Stay ahead of those drive failures.",
+        "See you later. Come back anytime you need a risk check."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thanks",
+        "thank you",
+        "thanks a lot",
+        "thank you very much",
+        "that's helpful, thanks",
+        "appreciate it",
+        "great, thanks",
+        "cool thanks",
+        "thanks for the info",
+        "much appreciated"
+      ],
+      "responses": [
+        "You're welcome!",
+        "Happy to help."
+      ]
+    },
+    {
+      "tag": "help",
+      "patterns": [
+        "help",
+        "what can you do",
+        "what can you help with",
+        "how do you work",
+        "what questions can i ask",
+        "give me some examples",
+        "what do you know",
+        "show me what you can answer",
+        "list your capabilities",
+        "i need help",
+        "what are you able to answer",
+        "how does this chatbot work"
+      ],
+      "responses": [
+        "I can answer: how many drives are at risk, which drives are top risk, details on a specific drive (give me a serial number), which models are being monitored (HDD/SSD), why a drive was flagged, which location has the most risk, whether the model is drifting, and how accurate the model is."
+      ]
+    },
+    {
+      "tag": "count_failures",
+      "patterns": [
+        "how many drives are going to fail",
+        "how many HDD are going to be fail",
+        "how many hard drives will fail",
+        "how many drives are at risk",
+        "how many drives are flagged",
+        "how many disks are predicted to fail",
+        "number of drives likely to fail",
+        "count of at risk drives",
+        "how many drives need replacement",
+        "total drives flagged for failure",
+        "how many failures are predicted",
+        "how many drives are predicted to fail soon",
+        "what is the count of failing drives",
+        "how many SSD are going to fail",
+        "give me the count of drives at risk today",
+        "how many drives failed the check",
+        "how many drives will need replacing",
+        "tell me how many drives are flagged",
+        "how many drives are about to die",
+        "what's the failure count"
+      ],
+      "responses": [
+        "{flagged_count} out of {total_count} drives in the {date} replacement list are flagged as likely to fail within the next {horizon_days} days (risk score >= {threshold})."
+      ]
+    },
+    {
+      "tag": "list_top_risk_drives",
+      "patterns": [
+        "show me the top 10 at risk drives",
+        "list the riskiest drives",
+        "which drives are most likely to fail",
+        "show the replacement list",
+        "give me the top 5 drives at risk",
+        "what drives should i replace first",
+        "rank drives by risk score",
+        "show top at risk drives",
+        "which drives have the highest risk score",
+        "show me 20 drives most likely to fail",
+        "top risk drives today",
+        "list drives flagged for replacement",
+        "show the drives i need to replace",
+        "give me the highest risk drives",
+        "show top 3 drives by risk",
+        "which serial numbers are highest risk",
+        "show replacement candidates"
+      ],
+      "responses": [
+        "Here are the top {top_k} highest-risk drives for {date}:"
+      ]
+    },
+    {
+      "tag": "drive_lookup",
+      "patterns": [
+        "tell me about drive ZA16NQJ0",
+        "what's wrong with drive ABC123",
+        "show me details for serial 22D0A0MHFV8G",
+        "give me the history for drive XYZ789",
+        "what is the risk score for drive PL1331LAHG7SHJ",
+        "look up drive serial 9876543210",
+        "show smart data for drive ABCDEF12345",
+        "why was drive Z305B2QN flagged",
+        "what is happening with serial number Z302TJ9R",
+        "check drive ZJV0XJQ3",
+        "give me info on drive WD-WCC4N2JV3F4X",
+        "show me the trend for drive S300Z56Y",
+        "tell me the status of drive ZA16NM2A",
+        "inspect drive serial PK1334PEHPJT6A",
+        "drive detail for ZA10MJWX"
+      ],
+      "responses": [
+        "Drive {serial_number}: latest risk score {risk_score}, flagged={flagged}. Top contributing SMART attributes: {top_contributors}."
+      ]
+    },
+    {
+      "tag": "model_info",
+      "patterns": [
+        "tell me the HDD/SSD models",
+        "what drive models are being monitored",
+        "which drive model does the system track",
+        "what HDD models are supported",
+        "do you monitor SSDs too",
+        "what is the active drive model",
+        "tell me about the model being used",
+        "what model is this trained on",
+        "what training period was used",
+        "when was the model trained",
+        "what is the model's prediction horizon",
+        "tell me the model metadata",
+        "what algorithm is used for prediction",
+        "which drives does this system cover",
+        "what's the frozen threshold",
+        "what drive models are in scope"
+      ],
+      "responses": [
+        "This system currently monitors HDD drives only (SSDs are excluded via config pattern). Active drive model: {active_drive_model}. Algorithm: {model_name}. Trained on {train_period}, validated on {validation_period}, tested on {test_period}. Frozen decision threshold: {threshold}. Prediction horizon: {horizon_days} days."
+      ]
+    },
+    {
+      "tag": "feature_importance",
+      "patterns": [
+        "why is this drive flagged",
+        "which smart attributes matter most",
+        "what features drive the prediction",
+        "what causes drives to be flagged",
+        "what are the top contributing factors",
+        "which SMART stats matter",
+        "what signals indicate failure",
+        "explain why drives are flagged",
+        "what's driving the risk score",
+        "top contributing features overall",
+        "which attributes are most important",
+        "what indicators predict failure"
+      ],
+      "responses": [
+        "Across the top {top_k} highest-risk drives, the most frequently contributing SMART attributes are: {top_features}."
+      ]
+    },
+    {
+      "tag": "location_risk",
+      "patterns": [
+        "which vault has the most at risk drives",
+        "which pod has the highest risk",
+        "where are failures concentrated",
+        "show risk by location",
+        "which datacenter has the most flagged drives",
+        "rank vaults by risk",
+        "rank pods by risk",
+        "which vault should i check first",
+        "location breakdown of at risk drives",
+        "where should i focus replacement efforts",
+        "which pod id has the most failures"
+      ],
+      "responses": [
+        "Among the top {top_k} highest-risk drives, vault {top_vault} and pod {top_pod} have the most flagged drives."
+      ]
+    },
+    {
+      "tag": "drift_check",
+      "patterns": [
+        "is the model drifting",
+        "has the data changed",
+        "check for data drift",
+        "is retraining needed",
+        "what's the drift status",
+        "are the features stable",
+        "has the population shifted",
+        "do we need to retrain the model",
+        "is there concept drift",
+        "show me the PSI results",
+        "is the model still reliable",
+        "has the drive population changed"
+      ],
+      "responses": [
+        "Drift status: {status}. Reason: {reason}."
+      ]
+    },
+    {
+      "tag": "model_performance",
+      "patterns": [
+        "what's the model accuracy",
+        "how good is the model",
+        "show me precision and recall",
+        "what's the PR-AUC",
+        "how accurate is the prediction",
+        "what are the model metrics",
+        "show validation performance",
+        "show test performance",
+        "what's the cost of missed failures",
+        "what's the false alarm cost",
+        "how well does the model perform",
+        "give me the performance report"
+      ],
+      "responses": [
+        "Validation metrics: {validation_metrics}. Test metrics: {test_metrics}. Cost of a missed failure: {cost_missed_failure}, cost of a false alarm: {cost_false_alarm}, alert budget: {alert_budget_k} drives/day."
+      ]
+    },
+    {
+      "tag": "fallback",
+      "patterns": [
+        "what's the weather today",
+        "tell me a joke",
+        "who is the president",
+        "what time is it",
+        "can you book a flight",
+        "what's your favorite color",
+        "sing me a song",
+        "what's 2 plus 2",
+        "tell me about the stock market",
+        "order me a pizza",
+        "what's the capital of france",
+        "can you write my homework",
+        "play some music",
+        "set an alarm"
+      ],
+      "responses": [
+        "I'm not sure I understood that. Try asking about failure counts, top at-risk drives, a specific drive, model info, drift status, or model performance."
+      ]
+    }
+  ]
+}

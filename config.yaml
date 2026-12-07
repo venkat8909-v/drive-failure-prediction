@@ -1,0 +1,49 @@
+# Project configuration for the Hard-Drive Failure Early-Warning System.
+# All paths and settings used by src/ modules come from this file - never hard-coded.
+
+quarters:
+  q3_2025:
+    path: "data/raw/data_Q3_2025"
+    role: "train"
+  q4_2025:
+    path: "data/raw/data_Q4_2025"
+    role: "validation"
+  q1_2026:
+    path: "data/raw/data_Q1_2026"
+    role: "test"
+  q2_2026:
+    path: "data/raw/data_Q2_2026"
+    role: "drift"
+
+paths:
+  processed: "data/processed"
+  reports: "reports"
+  models: "models"
+
+horizon_days: 30
+seed: 42
+
+# Filled in after profiling (src/profile.py). See reports/profile/candidate_models.csv
+selected_models: ["TOSHIBA MG08ACA16TEY"]
+active_model: "TOSHIBA MG08ACA16TEY"
+
+ssd_model_patterns: ["SSD"]
+
+healthy_sample_fraction: 0.10
+max_null_rate: 0.5
+min_drive_days: 1000
+min_failures: 50
+
+alert_budget_k: 50
+cost_missed_failure: 50000
+cost_false_alarm: 2000
+psi_threshold: 0.2
+
+api_url: "http://localhost:8000"
+# Gen AI (Gemini) chatbot + dashboard-narration service - see genai_chatbot/
+genai_api_url: "http://localhost:8600"
+
+cleaning:
+  corr_threshold: 0.95
+  skew_threshold: 2.0
+  clip_percentiles: [0.1, 99.9]
