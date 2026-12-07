@@ -1,4 +1,4 @@
-# Teaching Guide — End-to-End Walkthrough
+# Guide — End-to-End Walkthrough
 ### Hard-Drive Failure Early-Warning System
 
 This document explains the **entire project**, in order, using the actual numbers your
