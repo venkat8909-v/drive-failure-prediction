@@ -1,0 +1,21 @@
+# Dependencies for genai_chatbot/'s OWN isolated venv (genai_chatbot/.venv) - separate from both
+# the main project's venv AND chatbot/'s venv. Reuses chatbot/'s TensorFlow/streamlit/protobuf
+# pins (needed because the fallback path imports chatbot.nlu directly) plus the Gemini SDK and
+# this app's own FastAPI/Streamlit UI. Verified with `pip check` that google-genai (no protobuf/
+# numpy dependency of its own) coexists cleanly with tensorflow-cpu==2.17.0 in one venv.
+#
+# Install with:
+#   python -m venv genai_chatbot/.venv
+#   genai_chatbot/.venv/Scripts/pip install -r genai_chatbot/requirements.txt
+tensorflow-cpu==2.17.0
+nltk==3.9.1
+streamlit==1.35.0
+httpx==0.28.1
+protobuf>=3.20.3,<5.0
+scikit-learn
+matplotlib
+fastapi
+uvicorn[standard]
+pydantic>=2
+python-dotenv
+google-genai
