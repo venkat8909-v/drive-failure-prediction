@@ -1,0 +1,16 @@
+# Dependencies for the chatbot/ folder's OWN isolated venv (chatbot/.venv) - deliberately
+# separate from the project's requirements.txt/.venv since tensorflow-cpu requires numpy<2.0,
+# which conflicts with the main project's numpy>=2.0. Install with:
+#   python -m venv chatbot/.venv
+#   chatbot/.venv/Scripts/pip install -r chatbot/requirements.txt
+#
+# streamlit is pinned below 1.36 (not the same version as the main app/ui) because streamlit
+# >=1.36 requires protobuf>=5.26, which conflicts with tensorflow-cpu 2.17's protobuf<5 pin -
+# these two packages cannot coexist at their latest versions in one environment.
+tensorflow-cpu==2.17.0
+nltk==3.9.1
+streamlit==1.35.0
+httpx==0.28.1
+protobuf>=3.20.3,<5.0
+scikit-learn
+matplotlib
