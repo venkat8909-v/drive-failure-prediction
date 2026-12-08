@@ -1,0 +1,5 @@
+# CI / local testing for the core project (excludes chatbot/ and genai_chatbot/, which need TensorFlow).
+-r requirements-api.txt
+-r requirements-ui.txt
+pytest==9.1.1
+ruff

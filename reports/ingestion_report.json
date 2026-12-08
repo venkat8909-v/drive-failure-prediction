@@ -1,0 +1,22 @@
+{
+  "q3_2025": {
+    "rows": 66943,
+    "drives": 831,
+    "failures": 215
+  },
+  "q4_2025": {
+    "rows": 53187,
+    "drives": 622,
+    "failures": 51
+  },
+  "q1_2026": {
+    "rows": 49679,
+    "drives": 570,
+    "failures": 26
+  },
+  "q2_2026": {
+    "rows": 46960,
+    "drives": 544,
+    "failures": 46
+  }
+}

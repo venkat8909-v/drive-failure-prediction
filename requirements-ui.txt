@@ -1,0 +1,9 @@
+# Runtime dependencies for the Streamlit dashboard (app/ui). It also imports src.evaluate.
+streamlit==1.65.0
+httpx==0.28.1
+plotly==7.1.0
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.7.2
+matplotlib==3.10.9
+PyYAML==6.0.3

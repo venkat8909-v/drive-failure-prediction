@@ -1,0 +1,6 @@
+column_a,column_b,spearman_corr
+smart_196_raw,smart_5_raw,0.9996753507915553
+smart_12_raw,smart_4_raw,0.9995774311751378
+smart_9_normalized,smart_9_raw,-0.9943547132951848
+smart_12_raw,smart_192_raw,0.9867432297391622
+smart_192_raw,smart_4_raw,0.9842753829420342

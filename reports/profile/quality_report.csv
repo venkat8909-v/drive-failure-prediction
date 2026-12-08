@@ -1,0 +1,17 @@
+quarter,check,count
+q3_2025,duplicate_date_serial_rows,0
+q3_2025,date_filename_mismatch,0
+q3_2025,capacity_bytes_nonpositive,0
+q3_2025,schema_drift_files,0
+q4_2025,duplicate_date_serial_rows,0
+q4_2025,date_filename_mismatch,0
+q4_2025,capacity_bytes_nonpositive,0
+q4_2025,schema_drift_files,0
+q1_2026,duplicate_date_serial_rows,0
+q1_2026,date_filename_mismatch,0
+q1_2026,capacity_bytes_nonpositive,0
+q1_2026,schema_drift_files,0
+q2_2026,duplicate_date_serial_rows,0
+q2_2026,date_filename_mismatch,0
+q2_2026,capacity_bytes_nonpositive,0
+q2_2026,schema_drift_files,0
