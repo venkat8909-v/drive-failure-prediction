@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import streamlit as st
@@ -26,9 +27,11 @@ def _load_config() -> dict:
 _CONFIG = _load_config()
 
 if "api_url" not in st.session_state:
-    st.session_state["api_url"] = _CONFIG.get("api_url", "http://localhost:8000")
+    st.session_state["api_url"] = os.environ.get("API_URL") or _CONFIG.get("api_url", "http://localhost:8000")
 if "genai_api_url" not in st.session_state:
-    st.session_state["genai_api_url"] = _CONFIG.get("genai_api_url", "http://localhost:8600")
+    st.session_state["genai_api_url"] = os.environ.get("GENAI_API_URL") or _CONFIG.get(
+        "genai_api_url", "http://localhost:8600"
+    )
 
 st.title("\U0001f4bd Hard-Drive Failure Early-Warning System")
 
