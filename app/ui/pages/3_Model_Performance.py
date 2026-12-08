@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+# Streamlit Cloud only puts the script folder on sys.path; add the repo root so `app` and `src` import.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
